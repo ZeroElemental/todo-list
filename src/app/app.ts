@@ -8,5 +8,17 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('todo-list');
+  public items = [];
+    public newTask;
+    public addToList() {
+        if (this.newTask == '') {
+        }
+        else {
+            this.items.push(this.newTask);
+            this.newTask = '';
+        }
+    }
+    public deleteTask(index) {
+        this.items.splice(index, 1);
+    }
 }
